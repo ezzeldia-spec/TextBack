@@ -1,0 +1,8 @@
+{
+  "name": "business-textback-mvp",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node --experimental-strip-types --test test/*.test.ts", "hash-password": "node --experimental-strip-types src/hash-cli.ts", "dev": "wrangler dev", "deploy": "wrangler deploy", "db:local": "wrangler d1 execute business-textback --local --file=./schema.sql" },
+  "devDependencies": { "@cloudflare/workers-types": "^4.20261222.0", "typescript": "^5.9.3", "wrangler": "^4.54.0" }
+}

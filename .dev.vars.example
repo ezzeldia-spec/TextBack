@@ -1,0 +1,7 @@
+TWILIO_ACCOUNT_SID=ACxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+TWILIO_AUTH_TOKEN=replace-me
+TWILIO_FROM_NUMBER=+19495550101
+ADMIN_PASSWORD_HASH=pbkdf2$210000$base64-salt$base64-derived-key
+SESSION_SECRET=replace-with-32-random-bytes
+TURNSTILE_SECRET=replace-me
+# DRY_RUN=true is configured in wrangler.jsonc; set false only after setup

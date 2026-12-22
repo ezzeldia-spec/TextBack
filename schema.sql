@@ -1,0 +1,12 @@
+PRAGMA foreign_keys=ON;
+CREATE TABLE IF NOT EXISTS calls (call_sid TEXT PRIMARY KEY, caller TEXT NOT NULL, received_at TEXT NOT NULL, after_hours INTEGER NOT NULL, delivery_status TEXT NOT NULL DEFAULT 'pending', booked_at TEXT, message_sid TEXT, UNIQUE(call_sid));
+CREATE INDEX IF NOT EXISTS calls_received_at ON calls(received_at);
+CREATE TABLE IF NOT EXISTS cooldowns (caller TEXT PRIMARY KEY, claimed_at TEXT NOT NULL, call_sid TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS opt_outs (caller TEXT PRIMARY KEY, opted_out_at TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS inbound_notices (caller TEXT PRIMARY KEY, sent_at TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS webhook_events (event_id TEXT PRIMARY KEY, kind TEXT NOT NULL, created_at TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS consent_records (id TEXT PRIMARY KEY, caller TEXT NOT NULL, source TEXT NOT NULL, wording TEXT NOT NULL, consented_at TEXT NOT NULL);
+CREATE INDEX IF NOT EXISTS consent_created_at ON consent_records(consented_at);
+CREATE TABLE IF NOT EXISTS monthly_totals (month TEXT PRIMARY KEY, missed_calls INTEGER NOT NULL DEFAULT 0, delivered INTEGER NOT NULL DEFAULT 0, after_hours INTEGER NOT NULL DEFAULT 0, bookings INTEGER NOT NULL DEFAULT 0);
+CREATE TABLE IF NOT EXISTS login_attempts (key TEXT PRIMARY KEY, count INTEGER NOT NULL, window_start INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS sessions (token_hash TEXT PRIMARY KEY, expires_at INTEGER NOT NULL);
